@@ -91,7 +91,7 @@ Key dependencies (`swaglabs-automation/pom.xml`): selenium-java 4.27.0 · testng
 
 ## Deliverables (GitHub)
 
-Manual test cases (Sheets) · Bug reports with evidence · Automation framework (Java + Selenium 4 + TestNG + Maven) · Test summary report with charts · Final report · Presentation (5–10 min). Reference docs: `literature_review_purpose.pdf` and the infographic `.pptx` in this folder.
+Manual test cases (Sheets) · Bug reports with evidence · Automation framework (Java + Selenium 4 + TestNG + Maven) · Test Plan - Test summary report with charts · Final report · Presentation (5–10 min). Reference docs: `literature_review_purpose.pdf` and the infographic `.pptx` in this folder.
 
 ## References
 
