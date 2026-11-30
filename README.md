@@ -2,7 +2,7 @@
 
 POM-based Selenium automation for the main shopper journeys on the Swag Labs (SauceDemo) store. No API testing, no live payments.
 
-![Swag Labs UI Testing Infographic](./DEPI_UI_Testing_Infographic.png)
+![Swag Labs UI Testing Infographic](./DEPI UI Testin هInfographic.png)
 
 ## At a glance
 
