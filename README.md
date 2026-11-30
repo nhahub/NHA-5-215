@@ -2,7 +2,7 @@
 
 POM-based Selenium automation for the main shopper journeys on the Swag Labs (SauceDemo) store. No API testing, no live payments.
 
-
+![Swag Labs UI Testing Infographic](./DEPI_UI_Testing_Infographic.png)
 
 ## At a glance
 
@@ -78,7 +78,7 @@ Key dependencies (`swaglabs-automation/pom.xml`): `selenium-java 4.51.0` · `tes
 | 1 — Selection & Planning | Target confirmed, scope/roles/environment agreed | ✅ Done |
 | 2 — Core Journeys | Login, Inventory (incl. footer merge), Cart cases + bugs | ✅ Done |
 | 3 — Checkout & Design | Checkout behavior, validation, remaining cases | ✅ Done |
-| 4 — Implementation & Report | Full automation run, Allure report, project presentation | ⏳ Next |
+| 4 — Implementation & Report | Automation implemented (Login 5, Cart 5, Checkout 5, Inventory 10 selected) — all 25 passing headless; Allure report + presentation pending | 🔄 In progress |
 
 ## Key risks
 
