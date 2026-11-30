@@ -9,7 +9,7 @@ POM-based Selenium automation for the main shopper journeys on the Swag Labs (Sa
 | Field | Value |
 |---|---|
 | **Target** | [https://www.saucedemo.com/v1/index.html](https://www.saucedemo.com/v1/index.html) (public testing site) |
-| **Stack** | Java 25 · Selenium WebDriver 4.51.0 · TestNG · Maven · WebDriverManager · POM · Allure *(bonus)* |
+| **Stack** | Java 25+ · Selenium WebDriver 4.54.0 · TestNG 7.12.0 · Maven · WebDriverManager 6.4.1 · POM · Allure 2.35.3 *(bonus)* |
 | **Course** | DEPI — Software Testing Project, Group G1 |
 
 ## Scope — what we test
@@ -47,29 +47,36 @@ Automation covers UI test types only: **Smoke, Functional UI, Regression, Data-D
 
 ## Run it
 
-**Prerequisites:** Java 25 · Maven 3.8+ · Chrome · internet (ChromeDriver managed locally / WebDriverManager).
+**Prerequisites:** Java 25+ (JDK 25) · Maven 3.8+ · Chrome · internet (ChromeDriver managed by WebDriverManager).
 
 ```text
 src/
-├── main/java/com/swaglabs/pages/   ← Page Objects
+├── main/java/                      ← Page Objects
+│   ├── BasePage.java
 │   ├── LoginPage.java
 │   ├── InventoryPage.java          ← incl. side menu & footer areas
-│   ├── CartPage.java               ← planned
-│   └── CheckoutPage.java           ← planned
-└── test/java/com/swaglabs/tests/   ← TestNG suites
-    ├── InventoryTests.java         ← 27 automated methods; 10 selected in testng.xml
-    ├── LoginTest.java              ← planned
-    ├── CartTest.java               ← planned
-    └── CheckoutTest.java           ← planned
+│   ├── CartPage.java
+│   └── utils/ (ConfigReader, ScreenshotUtils, TestConstants, WaitUtils)
+└── test/
+    ├── java/                       ← TestNG tests (37 methods / 46 executions with data providers)
+    │   ├── BaseTest.java
+    │   ├── LoginTest.java
+    │   ├── InventoryTest.java
+    │   ├── CartTest.java
+    │   └── dataProviders/ (LoginDataProvider, InventoryDataProvider)
+    └── resources/
+        ├── config.properties
+        └── testng.xml
 ```
 
 ```bash
-cd swaglabs-automation
-mvn test                 # headed Chrome
-mvn test -Dheadless=true # headless (1600x900)
+cd "Swag Labs"          # the DepiAutomation project folder
+mvn test                 # default suite (src/test/resources/testng.xml)
+mvn test -Dheadless=true # headless (if configured)
+mvn clean test           # clean run
 ```
 
-Key dependencies (`swaglabs-automation/pom.xml`): `selenium-java 4.51.0` · `testng 7.10.2` · `webdrivermanager 5.9.2`.
+Key dependencies (`DepiAutomation/pom.xml`): `selenium-java 4.54.0` · `testng 7.12.0` · `webdrivermanager 6.4.1` · `allure-testng 2.35.3` · `maven-surefire-plugin 3.5.4`.
 
 ## 4-week plan
 
@@ -78,7 +85,7 @@ Key dependencies (`swaglabs-automation/pom.xml`): `selenium-java 4.51.0` · `tes
 | 1 — Selection & Planning | Target confirmed, scope/roles/environment agreed | ✅ Done |
 | 2 — Core Journeys | Login, Inventory (incl. footer merge), Cart cases + bugs | ✅ Done |
 | 3 — Checkout & Design | Checkout behavior, validation, remaining cases | ✅ Done |
-| 4 — Implementation & Report | Automation implemented (Login 5, Cart 5, Checkout 5, Inventory 10 selected) — all 25 passing headless; Allure report + presentation pending | 🔄 In progress |
+| 4 — Implementation & Report | Automation framework implemented (Login, Inventory, Cart) on Java 25+ / Selenium 4.54.0 / TestNG 7.12.0; Allure report + final presentation pending | 🔄 In progress |
 
 ## Key risks
 
@@ -93,7 +100,7 @@ Key dependencies (`swaglabs-automation/pom.xml`): `selenium-java 4.51.0` · `tes
 
 - Manual test cases (Sheets)
 - Bug reports with evidence
-- Automation framework (Java 25 + Selenium 4.51.0 + TestNG + Maven)
+- Automation framework (Java 25+ + Selenium 4.54.0 + TestNG 7.12.0 + Maven + WebDriverManager 6.4.1)
 - Test Plan
 - Test summary report with charts
 - Final report
