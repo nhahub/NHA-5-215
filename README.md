@@ -59,4 +59,4 @@ Source code/
 
 ## Deliverables
 
-Project proposal • Test Plan • Manual test cases & bug reports workbook • Requirements Traceability Matrix • System Design • Test Summary Report • Presentation • Infographic (`DEPI_UI_Testing_Infographic.png`)
+Project proposal • Test Plan • Manual test cases & bug reports workbook • Requirements gathering•  System Analysis & Design • Test Summary Report • Presentation • Infographic (`DEPI_UI_Testing_Infographic.png`)
