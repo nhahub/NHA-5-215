@@ -171,3 +171,18 @@ mvn -q -DskipTests test-compile
 | 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
 | 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer & side menu |
 | 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
+
+## 📦 Deliverables
+
+| Deliverable | File |
+|---|---|
+| Project proposal | `Project Proposal ALX5_SWD6_G1.pdf` |
+| Requirements gathering | `requirements-gathering.pdf` |
+| Requirements Traceability Matrix (RTM) | `RTM_ALX5_SWD6_G1.md` |
+| System analysis & design | `System System Analysis & Design.pdf` |
+| Test Plan | `Test Plan.pdf` |
+| Manual test cases & bug reports workbook | `Swag Labs Manual test cases & Bug reports.xlsx` |
+| Test Summary Report | `Test Summary Report.pdf` |
+| Presentation | `Swag Labs QA Presentation ALX5_SWD6_G1.pptx` |
+| Infographic | `DEPI_UI_Testing_Infographic.png` / `.pptx` |
+| Automation framework | `Source code/` |
