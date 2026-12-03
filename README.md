@@ -8,20 +8,20 @@
 
 This project is an **End-to-End UI Automation Testing Framework** built for the [Swag Labs Demo Application (SauceDemo)](https://www.saucedemo.com/).
 
-The framework follows automation testing best practices and uses the **Page Object Model (POM)** design pattern to ensure maintainability, scalability, and reusability — covering the **Login, Inventory, Cart, and Checkout** shopper journeys with **Java 25+ / Selenium WebDriver / TestNG / Maven**.
+The framework follows automation testing best practices and uses the **Page Object Model (POM)** design pattern to ensure maintainability, scalability, and reusability — covering the **Login, Inventory, Cart, and Checkout** shopper journeys with **Java 26 / Selenium WebDriver / TestNG / Maven**.
 
-📊 **Manual testing baseline:** 261 manual test cases executed (180 Passed / 75 Failed / 6 Blocked) and 59 logged defects — all documented in `Swag Labs Manual test cases & Bug reports.xlsx`. 🔗 Full traceability (requirements → user stories → cases → defects → automation) is provided in `RTM_ALX5_SWD6_G1`.
+📊 **Manual testing baseline:** 261 manual test cases executed (180 Passed / 75 Failed / 6 Blocked) and 59 logged defects — all documented in `Swag Labs Manual test cases & Bug reports.xlsx` (also kept under `Source code/manual-testing/`). 🔗 Requirements, user stories, and defect links are maintained in `requirements-gathering.pdf` and the workbook.
 
 ## 🔧 Technologies Used
 
 | Technology | Version |
 |---|---|
-| ☕ Java | 25+ |
-| 🌐 Selenium WebDriver | 4.54.0 |
+| ☕ Java | 26 |
+| 🌐 Selenium WebDriver | 4.51.0 |
 | 🧪 TestNG | 7.12.0 |
 | 📦 Maven | Latest |
 | 📊 Allure Reporting (`allure-testng`) | 2.35.3 |
-| 🔄 WebDriverManager (auto ChromeDriver) | 6.4.1 |
+| 🚗 ChromeDriver provisioning | Selenium Manager (built into Selenium 4.51) |
 | 🌐 Google Chrome | Latest stable |
 
 ## 🧪 Covered Test Scenarios
@@ -77,45 +77,59 @@ The framework follows automation testing best practices and uses the **Page Obje
 
 ```
 Source code/
+├── manual-testing/
+│   └── 📄 Swag Labs Manual test cases & Bug reports.xlsx
+├── pom.xml
 ├── src/
 │   ├── main/
 │   │   └── java/
-│   │       ├── pages/
-│   │       │   ├── 📄 BasePage.java          # Shared page behaviour + explicit waits
-│   │       │   ├── 📄 LoginPage.java
-│   │       │   ├── 📄 InventoryPage.java
-│   │       │   ├── 📄 CartPage.java
-│   │       │   └── 📄 CheckoutPage.java
+│   │       ├── 📄 BasePage.java             # Shared page behaviour + explicit waits
+│   │       ├── 📄 LoginPage.java
+│   │       ├── 📄 InventoryPage.java
+│   │       ├── 📄 CartPage.java
+│   │       ├── 📄 CheckoutPage.java
 │   │       └── utils/
-│   │           ├── 📄 ConfigReader.java      # Reads config.properties
-│   │           ├── 📄 WaitUtils.java         # Reusable explicit-wait helpers
-│   │           ├── 📄 ScreenshotUtils.java   # Failure screenshot capture
-│   │           └── 📄 TestConstants.java     # Shared constants / expected values
-│   ├── test/
-│   │   ├── java/
-│   │   │   ├── 📄 BaseTest.java             # Driver setup/teardown, listeners
-│   │   │   ├── 📄 LoginTest.java
-│   │   │   ├── 📄 InventoryTest.java
-│   │   │   ├── 📄 CartTest.java
-│   │   │   ├── 📄 CheckoutTest.java
-│   │   │   └── dataProviders/
-│   │   │       ├── 📄 LoginDataProvider.java
-│   │   │       └── 📄 InventoryDataProvider.java
-│   │   └── resources/
-│   │       ├── 📄 config.properties         # Base URL, credentials, browser
-│   │       └── 📄 testng.xml                # Suite definition
-│   └── screenshots/                         # Captured failure evidence
+│   │           ├── 📄 ConfigReader.java     # Reads config.properties
+│   │           ├── 📄 DriverFactory.java    # Chrome options + driver creation
+│   │           ├── 📄 GeneralAssertions.java# Reusable assertion helpers
+│   │           ├── 📄 WaitUtils.java        # Reusable explicit-wait helpers
+│   │           ├── 📄 ScreenshotUtils.java  # Failure screenshot capture
+│   │           └── 📄 TestConstants.java    # Shared constants / expected values
+│   └── test/
+│       ├── java/
+│       │   ├── 📄 BaseTest.java             # Driver lifecycle, page wiring, login helpers
+│       │   ├── 📄 LoggedInBaseTest.java     # Logs in before each test (Inventory/Cart/Checkout)
+│       │   ├── 📄 LoginTest.java
+│       │   ├── 📄 InventoryTest.java
+│       │   ├── 📄 CartTest.java
+│       │   ├── 📄 CheckoutTest.java
+│       │   └── dataProviders/
+│       │       ├── 📄 LoginDataProvider.java
+│       │       └── 📄 InventoryDataProvider.java
+│       └── resources/
+│           └── 📄 config.properties         # Base URL + demo accounts
 ```
 
+**Base classes:** `BaseTest` owns the WebDriver lifecycle (create via `DriverFactory`, screenshot on failure, quit) and wires the page objects; `LoggedInBaseTest` extends it and signs in with the valid demo user before every test, so module tests start from an authenticated session.
+
 ## 🧰 Utilities
+
+### 🚗 DriverFactory
+
+Creates the Chrome driver with password-manager/leak-detection suppression options and a maximized window; driver binary resolution is handled by Selenium Manager.
 
 ### ⏳ WaitUtils
 
 Reusable explicit-wait methods:
 
 - `waitForVisibility()`
+- `waitForVisibilityQuickly()`
 - `waitForClickable()`
-- `waitForUrlContains()`
+- `waitForPresence()`
+
+### 🧮 GeneralAssertions
+
+Reusable assertion helpers: URL equality/containment checks, amount comparison with a tolerance delta, and sorted-order verification for product lists.
 
 ### 📸 ScreenshotUtils
 
@@ -123,7 +137,7 @@ Captures screenshots on failure for debugging and reporting.
 
 ### ⚙️ ConfigReader
 
-Reads application configuration from `config.properties` (base URL, demo accounts, browser).
+Reads application configuration from `config.properties` (base URL and demo accounts, including the locked-out user).
 
 ### 📋 TestConstants
 
@@ -147,12 +161,12 @@ Maven Surefire output is also produced on every run as baseline evidence.
 
 ## ▶️ Running Tests
 
-Prerequisites: **JDK 25+**, **Maven 3.9+**, **Google Chrome** (ChromeDriver is resolved automatically via WebDriverManager).
+Prerequisites: **JDK 26**, **Maven 3.9+**, **Google Chrome** (ChromeDriver is resolved automatically by Selenium Manager).
 
 ```bash
 cd "Source code"
 
-# Run all tests (suite defined in testng.xml)
+# Run all tests (every *Test class via the Surefire TestNG provider)
 mvn clean test
 
 # Run a single test class
@@ -178,11 +192,9 @@ mvn -q -DskipTests test-compile
 |---|---|
 | Project proposal | `Project Proposal ALX5_SWD6_G1.pdf` |
 | Requirements gathering | `requirements-gathering.pdf` |
-| Requirements Traceability Matrix (RTM) | `RTM_ALX5_SWD6_G1.md` |
-| System analysis & design | `System System Analysis & Design.pdf` |
-| Test Plan | `Test Plan.pdf` |
+| System analysis & design | `System Analysis & Design.pdf` |
+| Test Plan | `Test Plan - Swag Labs Automation Framework.pdf` |
 | Manual test cases & bug reports workbook | `Swag Labs Manual test cases & Bug reports.xlsx` |
-| Test Summary Report | `Test Summary Report.pdf` |
-| Presentation | `Swag Labs QA Presentation ALX5_SWD6_G1.pptx` |
+| Test Summary Report | `Swag Labs Test Summary Report.pdf` |
 | Infographic | `DEPI_UI_Testing_Infographic.png` / `.pptx` |
 | Automation framework | `Source code/` |
