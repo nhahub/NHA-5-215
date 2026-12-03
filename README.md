@@ -183,7 +183,7 @@ mvn -q -DskipTests test-compile
 | 👨‍💻 **Omnia Ahmed Mohamed** (Team Leader) | Coordination, framework, reporting, Inventory |
 | 👨‍💻 **Mohamed Ali Abdelrahman** | Login |
 | 👨‍💻 **Eman Abd Elhady Hassan** | Cart |
-| 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer & side menu |
+| 👨‍💻 **Reham Hesham Roshdy Mohamed** | Inventory — footer |
 | 👨‍💻 **Mai Ramadan Mahmoud Ahmed** | Checkout |
 
 ## 📦 Deliverables
