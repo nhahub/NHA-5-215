@@ -34,7 +34,7 @@ public class CheckoutTest extends LoggedInBaseTest {
     @Test(
             priority = 2,
             description =
-                    "TC_CHK_088 - Empty customer information is rejected")
+                    "TC_CHK_005 - Empty customer information is rejected")
     @Severity(SeverityLevel.CRITICAL)
     public void verifyEmptyCustomerInformationRejected() {
 
